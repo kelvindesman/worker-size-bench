@@ -61,6 +61,9 @@ def sweep(path):
         share = sum(x > 600 for x in d["t"]) / len(d["t"])
         print(f"| {m} | {s} | {st.median(d['t']):.0f} | {p(d['t'], .75):.0f} | {share:.0%} | {len(d['t'])} |")
     print(f"slope, all 6 requests per deploy: {fmt([(m, x) for m, d in by.items() for x in d['t']])}")
+    base = st.median(by[0]["t"])
+    print("extra time to first byte vs empty Worker (median): "
+          + ", ".join(f"{m} MiB +{st.median(by[m]['t']) - base:.0f} ms" for m in sorted(by) if m))
     fr = []
     for line in open(path):
         r = line.rstrip("\n").split("\t")
@@ -68,6 +71,7 @@ def sweep(path):
     meds = {m: st.median([x for mm, x in fr if mm == m]) for m in sorted({m for m, _ in fr})}
     print(f"first request after deploy only: slope {fmt(fr)}, medians "
           + ", ".join(f"{m} MiB {v:.0f} ms" for m, v in meds.items()))
+    print(f"2 MiB at this slope: first request {2 * slope(fr):.0f} ms")
 
 
 def local(path):
@@ -98,10 +102,22 @@ def local(path):
         print(f"slope {cd}: all requests {fmt(pts)}; first request after deploy "
               f"{fmt(first[cd])}; share under 150 ms by MiB: "
               + ", ".join(f"{m}: {v:.0%}" for m, v in fast.items()))
+    diffs = {(cd, m): st.median(g[(cd, m, "multi")]["srv"]) - st.median(g[(cd, m, "single")]["srv"])
+             for (cd, m, l) in g if l == "single" and (cd, m, "multi") in g}
+    print("multi minus single layout, median ms: " + ", ".join(f"{cd} {m} MiB {v:+.0f}" for (cd, m), v in sorted(diffs.items())))
+    padded = [x for k, d in g.items() if k[1] > 0 for x in d["srv"]]
+    fast_n = sum(x < 150 for x in padded)
+    slow_n = sum(400 <= x <= 1500 for x in padded)
+    print(f"requests after deploy at 4 and 8 MiB: under 150 ms {fast_n}, 400 to 1,500 ms {slow_n}, "
+          f"other {len(padded) - fast_n - slow_n}, total {len(padded)}")
+    shares = {m: [x for k, d in g.items() if k[1] == m for x in d["srv"]] for m in sorted({k[1] for k in g})}
+    print("share under 150 ms, both dates: " + ", ".join(f"{m} MiB {sum(x < 150 for x in v) / len(v):.0%}" for m, v in shares.items()))
     allfirst = [p for v in first.values() for p in v]
     meds = {m: st.median([x for mm, x in allfirst if mm == m]) for m in sorted({m for m, _ in allfirst})}
     print(f"first request after deploy, both dates: slope {fmt(allfirst)}, medians "
-          + ", ".join(f"{m} MiB {v:.0f} ms" for m, v in meds.items()))
+          + ", ".join(f"{m} MiB {v:,.0f} ms (n={sum(1 for mm, _ in allfirst if mm == m)})" for m, v in meds.items()))
+    sl = sorted([slope(first[cd]) for cd in first])
+    print(f"2 MiB at these slopes: first request {2 * min(sl):.0f} to {2 * max(sl):.0f} ms (compat run)")
 
 
 def geo(path):
@@ -123,6 +139,7 @@ def geo(path):
         print(f"| {loc[1]}, {loc[0]} | " + " | ".join(f"{st.median(d[m]):.0f}" if m in d else "-" for m in sizes) + " |")
     print("| **all** | " + " | ".join(f"**{st.median(allm[m]):.0f}**" for m in sizes) + " |")
     print(f"slope, all probes: {fmt([(m, x) for m, v in allm.items() for x in v])}")
+    print(f"empty Worker requests over 700 ms: {sum(x > 700 for x in allm.get(0, []))} of {len(allm.get(0, []))}")
     per_city = {loc: slope([(m, x) for m, v in d.items() for x in v]) for loc, d in by.items()}
     lo, hi = min(per_city, key=per_city.get), max(per_city, key=per_city.get)
     print(f"per-location slopes: {per_city[lo]:.0f} ({lo[1]}) to {per_city[hi]:.0f} ({hi[1]}) ms per MiB, "
