@@ -185,6 +185,9 @@ def summary():
         b, (lo, hi) = slope(pts), ci(pts)
         print(f"first-request slope {name}: {b:.0f} ms per MiB, interval {lo:.0f} to {hi:.0f} "
               f"(minus {b - lo:.0f}, plus {hi - b:.0f})")
+    widths = [(slope(p) - ci(p)[0], ci(p)[1] - slope(p)) for _, p in firsts]
+    print(f"first-request uncertainty: {min(w for pair in widths for w in pair):.0f} to "
+          f"{max(w for pair in widths for w in pair):.0f} ms either way (about 30 to 70 ms either way)")
     fs = [slope(p) for _, p in firsts]
     alls = [slope(sw_all)] + [slope(p) for _, p in sorted(ca.items())]
     print(f"first-request slopes span {min(fs):.0f} to {max(fs):.0f} ms per MiB (about 140 to 200); "
@@ -197,8 +200,9 @@ def summary():
     print(f"8 MiB reported startup {st8:.0f} ms is {st8 / extra8:.1%} of the extra {extra8:.0f} ms (about 4%)")
     for m in (4, 8):
         old, new = stc[("2026-03-01", m)], stc[("2026-11-17", m)]
-        print(f"{m} MiB startup ratio new/old: {min(new) / min(old):.1f} to {max(new) / max(old):.1f} times "
-              f"(range ends {min(new)}/{min(old)} and {max(new)}/{max(old)})")
+        lo_r, hi_r = min(new) / min(old), max(new) / max(old)
+        print(f"{m} MiB startup ratio new/old: {lo_r:.1f} to {hi_r:.1f} times "
+              f"(range ends {min(new)}/{min(old)} and {max(new)}/{max(old)}; about {lo_r:.0f} to {hi_r:.0f} times)")
 
 
 summary()
