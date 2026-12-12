@@ -1,0 +1,90 @@
+{"round": 1, "mib": 0, "country": "DE", "city": "Falkenstein", "status": 200, "total": 130, "dns": 26, "tcp": 6, "tls": 21, "firstByte": 77, "download": 0}
+{"round": 1, "mib": 0, "country": "FI", "city": "Helsinki", "status": 404, "total": 55, "dns": 7, "tcp": 2, "tls": 11, "firstByte": 35, "download": 0}
+{"round": 1, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 404, "total": 164, "dns": 36, "tcp": 16, "tls": 29, "firstByte": 80, "download": 3}
+{"round": 1, "mib": 0, "country": "US", "city": "Buffalo", "status": 404, "total": 119, "dns": 56, "tcp": 13, "tls": 30, "firstByte": 19, "download": 1}
+{"round": 1, "mib": 0, "country": "US", "city": "Los Angeles", "status": 404, "total": 157, "dns": 56, "tcp": 12, "tls": 29, "firstByte": 60, "download": 0}
+{"round": 1, "mib": 0, "country": "FR", "city": "Roubaix", "status": 200, "total": 105, "dns": 22, "tcp": 7, "tls": 23, "firstByte": 52, "download": 1}
+{"round": 1, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 404, "total": 62, "dns": 22, "tcp": 4, "tls": 13, "firstByte": 23, "download": 0}
+{"round": 1, "mib": 0, "country": "FR", "city": "Lauterbourg", "status": 404, "total": 1112, "dns": 891, "tcp": 15, "tls": 145, "firstByte": 61, "download": 0}
+{"round": 1, "mib": 0, "country": "JP", "city": "Tokyo", "status": 404, "total": 93, "dns": 14, "tcp": 1, "tls": 17, "firstByte": 61, "download": 0}
+{"round": 1, "mib": 0, "country": "SG", "city": "Singapore", "status": 404, "total": 83, "dns": 24, "tcp": 4, "tls": 11, "firstByte": 44, "download": 0}
+{"round": 1, "mib": 4, "country": "DE", "city": "Falkenstein", "status": 200, "total": 405, "dns": 1, "tcp": 6, "tls": 15, "firstByte": 382, "download": 1}
+{"round": 1, "mib": 4, "country": "FI", "city": "Helsinki", "status": 200, "total": 681, "dns": 1, "tcp": 2, "tls": 11, "firstByte": 667, "download": 0}
+{"round": 1, "mib": 4, "country": "DE", "city": "Nuremberg", "status": 200, "total": 454, "dns": 6, "tcp": 14, "tls": 36, "firstByte": 398, "download": 0}
+{"round": 1, "mib": 4, "country": "US", "city": "Buffalo", "status": 200, "total": 159, "dns": 52, "tcp": 12, "tls": 27, "firstByte": 68, "download": 0}
+{"round": 1, "mib": 4, "country": "US", "city": "Los Angeles", "status": 200, "total": 703, "dns": 13, "tcp": 10, "tls": 25, "firstByte": 655, "download": 0}
+{"round": 1, "mib": 4, "country": "FR", "city": "Roubaix", "status": 200, "total": 677, "dns": 29, "tcp": 6, "tls": 19, "firstByte": 623, "download": 0}
+{"round": 1, "mib": 4, "country": "DE", "city": "Nuremberg", "status": 200, "total": 375, "dns": 1, "tcp": 5, "tls": 17, "firstByte": 351, "download": 1}
+{"round": 1, "mib": 4, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 363, "dns": 121, "tcp": 46, "tls": 29, "firstByte": 167, "download": 0}
+{"round": 1, "mib": 4, "country": "JP", "city": "Tokyo", "status": 200, "total": 908, "dns": 1, "tcp": 2, "tls": 20, "firstByte": 885, "download": 0}
+{"round": 1, "mib": 4, "country": "SG", "city": "Singapore", "status": 200, "total": 77, "dns": 2, "tcp": 2, "tls": 9, "firstByte": 64, "download": 0}
+{"round": 1, "mib": 8, "country": "DE", "city": "Falkenstein", "status": 200, "total": 1592, "dns": 23, "tcp": 7, "tls": 25, "firstByte": 1537, "download": 0}
+{"round": 1, "mib": 8, "country": "FI", "city": "Helsinki", "status": 200, "total": 619, "dns": 1, "tcp": 1, "tls": 11, "firstByte": 606, "download": 0}
+{"round": 1, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 757, "dns": 38, "tcp": 18, "tls": 34, "firstByte": 667, "download": 0}
+{"round": 1, "mib": 8, "country": "US", "city": "Buffalo", "status": 200, "total": 925, "dns": 52, "tcp": 13, "tls": 33, "firstByte": 827, "download": 0}
+{"round": 1, "mib": 8, "country": "US", "city": "Los Angeles", "status": 200, "total": 506, "dns": 58, "tcp": 12, "tls": 27, "firstByte": 409, "download": 0}
+{"round": 1, "mib": 8, "country": "FR", "city": "Roubaix", "status": 200, "total": 800, "dns": 22, "tcp": 7, "tls": 15, "firstByte": 755, "download": 1}
+{"round": 1, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 732, "dns": 1, "tcp": 4, "tls": 15, "firstByte": 712, "download": 0}
+{"round": 1, "mib": 8, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 472, "dns": 4, "tcp": 7, "tls": 20, "firstByte": 440, "download": 1}
+{"round": 1, "mib": 8, "country": "JP", "city": "Tokyo", "status": 200, "total": 496, "dns": 1, "tcp": 2, "tls": 12, "firstByte": 481, "download": 0}
+{"round": 1, "mib": 8, "country": "SG", "city": "Singapore", "status": 200, "total": 1392, "dns": 2, "tcp": 3, "tls": 16, "firstByte": 1371, "download": 0}
+{"round": 2, "mib": 0, "country": "DE", "city": "Falkenstein", "status": 200, "total": 114, "dns": 21, "tcp": 8, "tls": 20, "firstByte": 65, "download": 0}
+{"round": 2, "mib": 0, "country": "FI", "city": "Helsinki", "status": 200, "total": 712, "dns": 1, "tcp": 1, "tls": 9, "firstByte": 701, "download": 0}
+{"round": 2, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 200, "total": 168, "dns": 36, "tcp": 15, "tls": 38, "firstByte": 79, "download": 0}
+{"round": 2, "mib": 0, "country": "US", "city": "Buffalo", "status": 200, "total": 168, "dns": 54, "tcp": 13, "tls": 27, "firstByte": 74, "download": 0}
+{"round": 2, "mib": 0, "country": "US", "city": "Los Angeles", "status": 200, "total": 184, "dns": 75, "tcp": 13, "tls": 25, "firstByte": 71, "download": 0}
+{"round": 2, "mib": 0, "country": "FR", "city": "Roubaix", "status": 200, "total": 89, "dns": 3, "tcp": 7, "tls": 19, "firstByte": 59, "download": 1}
+{"round": 2, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 200, "total": 75, "dns": 1, "tcp": 4, "tls": 17, "firstByte": 53, "download": 0}
+{"round": 2, "mib": 0, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 138, "dns": 6, "tcp": 13, "tls": 48, "firstByte": 70, "download": 1}
+{"round": 2, "mib": 0, "country": "JP", "city": "Tokyo", "status": 200, "total": 176, "dns": 1, "tcp": 1, "tls": 10, "firstByte": 164, "download": 0}
+{"round": 2, "mib": 0, "country": "SG", "city": "Singapore", "status": 200, "total": 860, "dns": 1, "tcp": 3, "tls": 10, "firstByte": 846, "download": 0}
+{"round": 2, "mib": 4, "country": "DE", "city": "Falkenstein", "status": 200, "total": 117, "dns": 2, "tcp": 7, "tls": 17, "firstByte": 91, "download": 0}
+{"round": 2, "mib": 4, "country": "FI", "city": "Helsinki", "status": 200, "total": 65, "dns": 1, "tcp": 1, "tls": 9, "firstByte": 54, "download": 0}
+{"round": 2, "mib": 4, "country": "DE", "city": "Nuremberg", "status": null}
+{"round": 2, "mib": 4, "country": "US", "city": "Buffalo", "status": 200, "total": 327, "dns": 22, "tcp": 16, "tls": 31, "firstByte": 258, "download": 0}
+{"round": 2, "mib": 4, "country": "US", "city": "Los Angeles", "status": 200, "total": 331, "dns": 11, "tcp": 2, "tls": 14, "firstByte": 303, "download": 1}
+{"round": 2, "mib": 4, "country": "FR", "city": "Roubaix", "status": 200, "total": 447, "dns": 24, "tcp": 6, "tls": 16, "firstByte": 401, "download": 0}
+{"round": 2, "mib": 4, "country": "DE", "city": "Nuremberg", "status": 200, "total": 337, "dns": 1, "tcp": 4, "tls": 16, "firstByte": 316, "download": 0}
+{"round": 2, "mib": 4, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 456, "dns": 3, "tcp": 5, "tls": 16, "firstByte": 432, "download": 0}
+{"round": 2, "mib": 4, "country": "JP", "city": "Tokyo", "status": 200, "total": 389, "dns": 1, "tcp": 2, "tls": 11, "firstByte": 375, "download": 0}
+{"round": 2, "mib": 4, "country": "SG", "city": "Singapore", "status": 200, "total": 430, "dns": 2, "tcp": 2, "tls": 8, "firstByte": 418, "download": 0}
+{"round": 2, "mib": 8, "country": "DE", "city": "Falkenstein", "status": 200, "total": 803, "dns": 1, "tcp": 6, "tls": 19, "firstByte": 777, "download": 0}
+{"round": 2, "mib": 8, "country": "FI", "city": "Helsinki", "status": 200, "total": 1352, "dns": 8, "tcp": 2, "tls": 11, "firstByte": 1331, "download": 0}
+{"round": 2, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 822, "dns": 39, "tcp": 20, "tls": 29, "firstByte": 733, "download": 1}
+{"round": 2, "mib": 8, "country": "US", "city": "Buffalo", "status": 200, "total": 1620, "dns": 49, "tcp": 12, "tls": 31, "firstByte": 1528, "download": 0}
+{"round": 2, "mib": 8, "country": "US", "city": "Los Angeles", "status": 200, "total": 937, "dns": 41, "tcp": 1, "tls": 13, "firstByte": 882, "download": 0}
+{"round": 2, "mib": 8, "country": "FR", "city": "Roubaix", "status": 200, "total": 866, "dns": 23, "tcp": 7, "tls": 29, "firstByte": 807, "download": 0}
+{"round": 2, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 1252, "dns": 1, "tcp": 4, "tls": 12, "firstByte": 1235, "download": 0}
+{"round": 2, "mib": 8, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 1277, "dns": 2, "tcp": 19, "tls": 110, "firstByte": 1146, "download": 0}
+{"round": 2, "mib": 8, "country": "JP", "city": "Tokyo", "status": 200, "total": 841, "dns": 1, "tcp": 2, "tls": 12, "firstByte": 826, "download": 0}
+{"round": 2, "mib": 8, "country": "SG", "city": "Singapore", "status": 200, "total": 872, "dns": 1, "tcp": 3, "tls": 11, "firstByte": 856, "download": 1}
+{"round": 3, "mib": 0, "country": "DE", "city": "Falkenstein", "status": 200, "total": 743, "dns": 1, "tcp": 7, "tls": 16, "firstByte": 719, "download": 0}
+{"round": 3, "mib": 0, "country": "FI", "city": "Helsinki", "status": 200, "total": 63, "dns": 1, "tcp": 1, "tls": 13, "firstByte": 48, "download": 0}
+{"round": 3, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 200, "total": 156, "dns": 38, "tcp": 16, "tls": 34, "firstByte": 68, "download": 0}
+{"round": 3, "mib": 0, "country": "US", "city": "Buffalo", "status": 200, "total": 116, "dns": 15, "tcp": 16, "tls": 30, "firstByte": 55, "download": 0}
+{"round": 3, "mib": 0, "country": "US", "city": "Los Angeles", "status": 200, "total": 113, "dns": 56, "tcp": 1, "tls": 15, "firstByte": 40, "download": 1}
+{"round": 3, "mib": 0, "country": "FR", "city": "Roubaix", "status": 200, "total": 101, "dns": 25, "tcp": 7, "tls": 15, "firstByte": 54, "download": 0}
+{"round": 3, "mib": 0, "country": "DE", "city": "Nuremberg", "status": 200, "total": 67, "dns": 1, "tcp": 4, "tls": 13, "firstByte": 49, "download": 0}
+{"round": 3, "mib": 0, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 147, "dns": 5, "tcp": 7, "tls": 31, "firstByte": 103, "download": 1}
+{"round": 3, "mib": 0, "country": "JP", "city": "Tokyo", "status": 200, "total": 22, "dns": 1, "tcp": 2, "tls": 9, "firstByte": 10, "download": 0}
+{"round": 3, "mib": 0, "country": "SG", "city": "Singapore", "status": 200, "total": 61, "dns": 3, "tcp": 2, "tls": 9, "firstByte": 46, "download": 1}
+{"round": 3, "mib": 4, "country": "DE", "city": "Falkenstein", "status": 200, "total": 542, "dns": 28, "tcp": 7, "tls": 17, "firstByte": 489, "download": 1}
+{"round": 3, "mib": 4, "country": "FI", "city": "Helsinki", "status": 200, "total": 417, "dns": 1, "tcp": 4, "tls": 10, "firstByte": 402, "download": 0}
+{"round": 3, "mib": 4, "country": "DE", "city": "Nuremberg", "status": 200, "total": 653, "dns": 35, "tcp": 18, "tls": 31, "firstByte": 569, "download": 0}
+{"round": 3, "mib": 4, "country": "US", "city": "Buffalo", "status": 200, "total": 443, "dns": 52, "tcp": 14, "tls": 33, "firstByte": 344, "download": 0}
+{"round": 3, "mib": 4, "country": "US", "city": "Los Angeles", "status": 200, "total": 699, "dns": 58, "tcp": 13, "tls": 28, "firstByte": 600, "download": 0}
+{"round": 3, "mib": 4, "country": "FR", "city": "Roubaix", "status": 200, "total": 477, "dns": 28, "tcp": 7, "tls": 38, "firstByte": 404, "download": 0}
+{"round": 3, "mib": 4, "country": "DE", "city": "Nuremberg", "status": 200, "total": 588, "dns": 21, "tcp": 17, "tls": 31, "firstByte": 519, "download": 0}
+{"round": 3, "mib": 4, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 508, "dns": 5, "tcp": 9, "tls": 26, "firstByte": 465, "download": 3}
+{"round": 3, "mib": 4, "country": "JP", "city": "Tokyo", "status": 200, "total": 713, "dns": 13, "tcp": 2, "tls": 10, "firstByte": 688, "download": 0}
+{"round": 3, "mib": 4, "country": "SG", "city": "Singapore", "status": 200, "total": 980, "dns": 29, "tcp": 2, "tls": 8, "firstByte": 941, "download": 0}
+{"round": 3, "mib": 8, "country": "DE", "city": "Falkenstein", "status": 200, "total": 860, "dns": 23, "tcp": 6, "tls": 16, "firstByte": 815, "download": 0}
+{"round": 3, "mib": 8, "country": "FI", "city": "Helsinki", "status": 200, "total": 740, "dns": 2, "tcp": 2, "tls": 10, "firstByte": 726, "download": 0}
+{"round": 3, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 1078, "dns": 44, "tcp": 16, "tls": 29, "firstByte": 989, "download": 0}
+{"round": 3, "mib": 8, "country": "US", "city": "Buffalo", "status": 200, "total": 1299, "dns": 50, "tcp": 13, "tls": 28, "firstByte": 1208, "download": 0}
+{"round": 3, "mib": 8, "country": "US", "city": "Los Angeles", "status": 200, "total": 962, "dns": 24, "tcp": 13, "tls": 27, "firstByte": 898, "download": 0}
+{"round": 3, "mib": 8, "country": "FR", "city": "Roubaix", "status": 200, "total": 827, "dns": 23, "tcp": 8, "tls": 31, "firstByte": 765, "download": 0}
+{"round": 3, "mib": 8, "country": "DE", "city": "Nuremberg", "status": 200, "total": 808, "dns": 1, "tcp": 4, "tls": 15, "firstByte": 788, "download": 0}
+{"round": 3, "mib": 8, "country": "FR", "city": "Lauterbourg", "status": 200, "total": 1533, "dns": 32, "tcp": 4, "tls": 20, "firstByte": 1477, "download": 0}
+{"round": 3, "mib": 8, "country": "JP", "city": "Tokyo", "status": 200, "total": 1363, "dns": 1, "tcp": 1, "tls": 12, "firstByte": 1349, "download": 0}
+{"round": 3, "mib": 8, "country": "SG", "city": "Singapore", "status": 200, "total": 2124, "dns": 2, "tcp": 2, "tls": 17, "firstByte": 2103, "download": 0}
