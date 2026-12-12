@@ -115,7 +115,7 @@ python3 scripts/analyze.py        # tables for everything in data/
 ```
 
 Each script deploys a Worker named `worker-size-bench` (or `-sweep` / `-geo`) to your
-workers.dev subdomain and delete it at the end. Settings are environment
+workers.dev subdomain and deletes it at the end. Settings are environment
 variables; see the top of each script. Pull requests with results from other
 regions, plans, or the never-imported-module case are welcome: add the raw file
 under `data/`.

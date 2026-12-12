@@ -86,7 +86,7 @@ def local(path):
         if k == "1":
             first.setdefault(cd, []).append((int(m), srv))
     print(f"\n## {os.path.basename(path)} (TLS done to first byte, ms; non-200 dropped)")
-    print("| compat date | MiB gzip | layout | reported startup ms | server median ms | p75 | n |")
+    print("| compat date | MiB gzip | layout | reported startup ms | TLS to first byte median ms | p75 | n |")
     print("|---|---|---|---|---|---|---|")
     for key in sorted(g):
         d = g[key]
