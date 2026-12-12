@@ -8,6 +8,7 @@ plus a least-squares slope in ms per MiB of gzip upload.
 import glob
 import json
 import os
+import random
 import statistics as st
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,8 +25,25 @@ def slope(points):
     return sum((x - mx) * (y - my) for x, y in points) / sum((x - mx) ** 2 for x in xs)
 
 
+def ci(points, draws=4000, seed=1):
+    """5th-95th percentile of the slope over request-level bootstrap resamples."""
+    rng = random.Random(seed)
+    out = []
+    for _ in range(draws):
+        sample = [rng.choice(points) for _ in points]
+        if len({x for x, _ in sample}) > 1:
+            out.append(slope(sample))
+    out.sort()
+    return out[int(0.05 * len(out))], out[int(0.95 * len(out))]
+
+
+def fmt(points):
+    lo, hi = ci(points)
+    return f"{slope(points):.0f} ms per MiB (90% interval {lo:.0f} to {hi:.0f}, n={len(points)})"
+
+
 def sweep(path):
-    # round mib startup_ms upload cold_s "warm_s warm_s ..."  (first experiment: full TTFB incl. TLS)
+    # round mib startup_ms upload first_s "next_s next_s ..."  (full time to first byte incl. TLS)
     by = {}
     for line in open(path):
         r = line.rstrip("\n").split("\t")
@@ -42,19 +60,32 @@ def sweep(path):
         s = st.median(d["st"]) if d["st"] else "n/a"
         share = sum(x > 600 for x in d["t"]) / len(d["t"])
         print(f"| {m} | {s} | {st.median(d['t']):.0f} | {p(d['t'], .75):.0f} | {share:.0%} | {len(d['t'])} |")
-    print(f"slope: {slope([(m, x) for m, d in by.items() for x in d['t']]):.0f} ms per MiB")
+    print(f"slope, all 6 requests per deploy: {fmt([(m, x) for m, d in by.items() for x in d['t']])}")
+    fr = []
+    for line in open(path):
+        r = line.rstrip("\n").split("\t")
+        fr.append((int(r[1]), float(r[4]) * 1000))
+    meds = {m: st.median([x for mm, x in fr if mm == m]) for m in sorted({m for m, _ in fr})}
+    print(f"first request after deploy only: slope {fmt(fr)}, medians "
+          + ", ".join(f"{m} MiB {v:.0f} ms" for m, v in meds.items()))
 
 
 def local(path):
     g = {}
+    first = {}
     for line in open(path):
         rnd, cd, m, layout, s, up, k, t = line.rstrip("\n").split("\t")
         a, f, code = t.split()
+        if code != "200":
+            continue
         d = g.setdefault((cd, int(m), layout), {"st": [], "srv": []})
         if s != "NA" and k == "1":
             d["st"].append(int(s))
-        d["srv"].append((float(f) - float(a)) * 1000)
-    print(f"\n## {os.path.basename(path)} (server time = TTFB minus DNS/TCP/TLS)")
+        srv = (float(f) - float(a)) * 1000
+        d["srv"].append(srv)
+        if k == "1":
+            first.setdefault(cd, []).append((int(m), srv))
+    print(f"\n## {os.path.basename(path)} (TLS done to first byte, ms; non-200 dropped)")
     print("| compat date | MiB gzip | layout | reported startup ms | server median ms | p75 | n |")
     print("|---|---|---|---|---|---|---|")
     for key in sorted(g):
@@ -62,32 +93,48 @@ def local(path):
         print(f"| {key[0]} | {key[1]} | {key[2]} | {sorted(d['st']) or 'n/a'} | {st.median(d['srv']):.0f} | {p(d['srv'], .75):.0f} | {len(d['srv'])} |")
     for cd in sorted({k[0] for k in g}):
         pts = [(k[1], x) for k, d in g.items() if k[0] == cd for x in d["srv"]]
-        print(f"slope {cd}: {slope(pts):.0f} ms per MiB")
+        fast = {m: sum(x < 150 for x in v) / len(v) for m, v in
+                ((m, [x for k, d in g.items() if k[0] == cd and k[1] == m for x in d["srv"]]) for m in sorted({k[1] for k in g}))}
+        print(f"slope {cd}: all requests {fmt(pts)}; first request after deploy "
+              f"{fmt(first[cd])}; share under 150 ms by MiB: "
+              + ", ".join(f"{m}: {v:.0%}" for m, v in fast.items()))
+    allfirst = [p for v in first.values() for p in v]
+    meds = {m: st.median([x for mm, x in allfirst if mm == m]) for m in sorted({m for m, _ in allfirst})}
+    print(f"first request after deploy, both dates: slope {fmt(allfirst)}, medians "
+          + ", ".join(f"{m} MiB {v:.0f} ms" for m, v in meds.items()))
 
 
 def geo(path):
     rows = [json.loads(line) for line in open(path)]
     by, allm = {}, {}
+    dropped = [r for r in rows if r.get("status") != 200 or r.get("firstByte") is None]
+    print(f"\n(globalping: dropped {len(dropped)} of {len(rows)} results that were not HTTP 200 or had no timings: "
+          + ", ".join(sorted({"%s MiB status %s" % (r["mib"], r.get("status")) for r in dropped})) + ")")
     for r in rows:
-        if r.get("firstByte") is None:
+        if r.get("status") != 200 or r.get("firstByte") is None:
             continue
         by.setdefault((r["country"], r["city"]), {}).setdefault(r["mib"], []).append(r["firstByte"])
         allm.setdefault(r["mib"], []).append(r["firstByte"])
     sizes = sorted(allm)
-    print(f"\n## {os.path.basename(path)} (Globalping firstByte = server phase, ms, median over rounds)")
+    print(f"\n## {os.path.basename(path)} (Globalping firstByte: TLS done to first byte, ms, median over rounds; non-200 dropped)")
     print("| location | " + " | ".join(f"{m} MiB" for m in sizes) + " |")
     print("|---|" + "---|" * len(sizes))
     for loc, d in sorted(by.items()):
         print(f"| {loc[1]}, {loc[0]} | " + " | ".join(f"{st.median(d[m]):.0f}" if m in d else "-" for m in sizes) + " |")
     print("| **all** | " + " | ".join(f"**{st.median(allm[m]):.0f}**" for m in sizes) + " |")
-    print(f"slope: {slope([(m, x) for m, v in allm.items() for x in v]):.0f} ms per MiB")
+    print(f"slope, all probes: {fmt([(m, x) for m, v in allm.items() for x in v])}")
+    per_city = {loc: slope([(m, x) for m, v in d.items() for x in v]) for loc, d in by.items()}
+    lo, hi = min(per_city, key=per_city.get), max(per_city, key=per_city.get)
+    print(f"per-location slopes: {per_city[lo]:.0f} ({lo[1]}) to {per_city[hi]:.0f} ({hi[1]}) ms per MiB, "
+          f"{min(sum(len(v) for v in d.values()) for d in by.values())} to "
+          f"{max(sum(len(v) for v in d.values()) for d in by.values())} points each")
 
 
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "*"))):
     name = os.path.basename(f)
     if name.endswith(".jsonl"):
         geo(f)
-    elif "size-sweep" in name:
+    elif "sweep" in name and name.endswith(".tsv"):
         sweep(f)
     elif name.endswith(".tsv"):
         local(f)

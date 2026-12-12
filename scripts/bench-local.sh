@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Deploys padded Workers of several sizes to YOUR Cloudflare account and times
-# requests from this machine right after each deploy (a fresh version is cold).
+# requests from this machine right after each deploy (3 s wait, then REQS
+# back-to-back requests; the first is the one most likely to hit a machine that
+# has not run the new version yet).
 #
 # Usage:
 #   npx wrangler login            # or export CLOUDFLARE_API_TOKEN
@@ -16,7 +18,8 @@
 #
 # Output: data/local-<timestamp>.tsv with columns
 #   round compat_date mib layout startup_ms upload_gzip req appconnect_s starttransfer_s http_code
-# Server time = starttransfer - appconnect (DNS, TCP and TLS removed).
+# starttransfer - appconnect = TLS done to first byte (DNS, TCP and TLS left out;
+# one network round trip to the edge is still inside it).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WORKER_NAME=${WORKER_NAME:-worker-size-bench}

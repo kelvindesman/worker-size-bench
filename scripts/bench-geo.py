@@ -1,7 +1,8 @@
-"""Multi-region cold-request probe using Globalping (https://globalping.io, free, no key).
+"""Multi-region probe of requests right after a deploy, using Globalping
+(https://globalping.io, free, no key).
 
-For each round and size: redeploy the Worker (a fresh version is cold on every
-machine), then run one Globalping HTTP measurement from the same set of probes
+For each round and size: redeploy the Worker, wait 3 s, then run one Globalping
+HTTP measurement (one request per probe) from the same set of probes
 (the first measurement picks 10 probes worldwide; later ones reuse them).
 
 Usage:
@@ -10,7 +11,8 @@ Env: WORKER_NAME (default worker-size-bench-geo), SIZES ("0 4 8"), ROUNDS (3),
      PROBES (10), COMPAT_DATE (2026-03-01), WRANGLER ("npx wrangler").
 Output: data/globalping-<timestamp>.jsonl, one line per probe result with
 Globalping's timings: dns, tcp, tls, firstByte, download, total (ms).
-firstByte is the server phase: after TLS, until the first response byte.
+firstByte runs from TLS done to the first response byte, so it still includes one
+network round trip from the probe to Cloudflare's edge.
 """
 
 import json
