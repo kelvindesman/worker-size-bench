@@ -137,7 +137,7 @@ def geo(path):
     print("|---|" + "---|" * len(sizes))
     for loc, d in sorted(by.items()):
         print(f"| {loc[1]}, {loc[0]} | " + " | ".join(f"{st.median(d[m]):.0f}" if m in d else "-" for m in sizes) + " |")
-    print("| **all** | " + " | ".join(f"**{st.median(allm[m]):.0f}**" for m in sizes) + " |")
+    print("| **all** | " + " | ".join(f"**{st.median(allm[m]):.0f}** (n={len(allm[m])})" for m in sizes) + " |")
     print(f"slope, all probes: {fmt([(m, x) for m, v in allm.items() for x in v])}")
     print(f"empty Worker requests over 700 ms: {sum(x > 700 for x in allm.get(0, []))} of {len(allm.get(0, []))}")
     per_city = {loc: slope([(m, x) for m, v in d.items() for x in v]) for loc, d in by.items()}
@@ -155,3 +155,50 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data", "*"))):
         sweep(f)
     elif name.endswith(".tsv"):
         local(f)
+
+
+def summary():
+    """Derived figures quoted in the write-up, each computed from the raw data."""
+    sw = [(int(r[1]), float(r[4]) * 1000) for r in (l.rstrip("\n").split("\t") for l in open(os.path.join(ROOT, "data", "laptop-size-sweep.tsv")))]
+    sw_all = []
+    st_by = {}
+    for l in open(os.path.join(ROOT, "data", "laptop-size-sweep.tsv")):
+        r = l.rstrip("\n").split("\t")
+        sw_all += [(int(r[1]), float(x) * 1000) for x in [r[4]] + r[5].split()]
+        if r[2] != "NA":
+            st_by.setdefault(int(r[1]), []).append(int(r[2]))
+    cf, ca, stc = {}, {}, {}
+    for l in open(os.path.join(ROOT, "data", "laptop-compat-date.tsv")):
+        rnd, cd, m, lay, s, up, k, t = l.rstrip("\n").split("\t")
+        a, f, code = t.split()
+        if code != "200":
+            continue
+        v = (float(f) - float(a)) * 1000
+        ca.setdefault(cd, []).append((int(m), v))
+        if k == "1":
+            cf.setdefault(cd, []).append((int(m), v))
+            if s != "NA":
+                stc.setdefault((cd, int(m)), []).append(int(s))
+    firsts = [("sweep", sw), *sorted(cf.items())]
+    print("\n## Summary of derived figures")
+    for name, pts in firsts:
+        b, (lo, hi) = slope(pts), ci(pts)
+        print(f"first-request slope {name}: {b:.0f} ms per MiB, interval {lo:.0f} to {hi:.0f} "
+              f"(minus {b - lo:.0f}, plus {hi - b:.0f})")
+    fs = [slope(p) for _, p in firsts]
+    alls = [slope(sw_all)] + [slope(p) for _, p in sorted(ca.items())]
+    print(f"first-request slopes span {min(fs):.0f} to {max(fs):.0f} ms per MiB (about 140 to 200); "
+          f"all-request slopes span {min(alls):.0f} to {max(alls):.0f} (about 100)")
+    print(f"2 MiB: first request {2 * min(fs):.0f} to {2 * max(fs):.0f} ms (roughly 280 to 400); "
+          f"all requests {2 * min(alls):.0f} to {2 * max(alls):.0f} ms (about 200)")
+    base = st.median([x for m, x in sw_all if m == 0])
+    extra8 = st.median([x for m, x in sw_all if m == 8]) - base
+    st8 = st.median(st_by[8])
+    print(f"8 MiB reported startup {st8:.0f} ms is {st8 / extra8:.1%} of the extra {extra8:.0f} ms (about 4%)")
+    for m in (4, 8):
+        old, new = stc[("2026-03-01", m)], stc[("2026-11-17", m)]
+        print(f"{m} MiB startup ratio new/old: {min(new) / min(old):.1f} to {max(new) / max(old):.1f} times "
+              f"(range ends {min(new)}/{min(old)} and {max(new)}/{max(old)})")
+
+
+summary()
